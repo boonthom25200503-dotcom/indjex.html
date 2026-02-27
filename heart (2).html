@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Love M3/4 Rotating Heart</title>
+<style>
+  body {
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+  }
+
+  .heart{
+    position:relative;
+    width:500px; /* Reduced from 1000px for a smaller heart */
+    height:450px; /* Reduced from 900px for a smaller heart */
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin{
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .word{
+    position:absolute;
+    color:#ff6fa5;
+    font-size:24px; /* Keeping font size as requested previously */
+    font-family:monospace;
+    white-space:nowrap;
+    text-shadow:0 0 8px #fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="heart" id="heart"></div>
+
+<script>
+const heart = document.getElementById("heart");
+const text = "Love M3/4";
+
+// Get the actual computed size of the heart container
+// This allows for more responsive scaling if the .heart dimensions were dynamic (e.g., vw/vh)
+// For now, with fixed px, it just reflects the CSS values.
+const heartWidth = heart.offsetWidth;
+const heartHeight = heart.offsetHeight;
+
+// Calculate center offsets and scaling factor dynamically based on new heart size
+const centerX = heartWidth / 2;
+const centerY = heartHeight / 2;
+const scaleFactor = 12; // Adjusted proportionally for the new smaller heart size (500px / 1000px * 24)
+
+for(let t = 0; t < Math.PI * 2; t += 0.15){
+
+  const x = 16 * Math.pow(Math.sin(t),3);
+  const y = 13 * Math.cos(t)
+          - 5 * Math.cos(2*t)
+          - 2 * Math.cos(3*t)
+          - Math.cos(4*t);
+
+  const span = document.createElement("span");
+  span.className = "word";
+  span.innerText = text;
+
+  span.style.left = centerX + x * scaleFactor + "px";
+  span.style.top  = centerY - y * scaleFactor + "px";
+
+  heart.appendChild(span);
+}
+</script>
+
+</body>
+</html>
